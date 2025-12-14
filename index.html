@@ -3,8 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Karolina Korgul - Website Under Maintenance</title>
+    <title>Karolina Korgul - AI Safety & Alignment Researcher</title>
     <style>
+        :root {
+            --primary-color: #ffffff;
+            --secondary-color: #a1a1aa;
+            --text-muted: #71717a;
+            --accent-color: #3b82f6;
+            --accent-hover: #2563eb;
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --bg-tertiary: #1a1a1a;
+            --border-color: #262626;
+            --border-hover: #404040;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -12,112 +25,106 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--primary-color);
+            background: var(--bg-primary);
+            overflow-x: hidden;
+            font-size: 16px;
+        }
+
+        /* Header & Navigation - Hidden */
+        header {
+            display: none;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
             display: flex;
+            justify-content: space-between;
             align-items: center;
-            justify-content: center;
-            overflow: hidden;
         }
 
-        .container {
-            text-align: center;
-            max-width: 600px;
-            padding: 2rem;
-            position: relative;
-            z-index: 2;
-        }
 
-        .robot {
-            font-size: 8rem;
-            margin-bottom: 1rem;
-            animation: bounce 2s infinite;
-            display: block;
-        }
-
-        .title {
-            font-size: 3rem;
-            font-weight: 300;
-            margin-bottom: 1rem;
-            opacity: 0;
-            animation: fadeInUp 1s ease forwards 0.5s;
-        }
-
-        .subtitle {
+        .logo {
             font-size: 1.5rem;
-            margin-bottom: 2rem;
-            opacity: 0;
-            animation: fadeInUp 1s ease forwards 1s;
+            font-weight: 600;
+            color: var(--primary-color);
+            text-decoration: none;
+            position: relative;
         }
 
-        .joke {
-            font-size: 1.2rem;
-            background: rgba(255, 255, 255, 0.1);
-            padding: 1.5rem;
-            border-radius: 12px;
-            margin-bottom: 2rem;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            opacity: 0;
-            animation: fadeInUp 1s ease forwards 1.5s;
-        }
 
-        .progress-bar {
-            width: 100%;
-            height: 8px;
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 4px;
-            overflow: hidden;
-            margin-bottom: 1rem;
-            opacity: 0;
-            animation: fadeInUp 1s ease forwards 2s;
-        }
-
-        .progress {
-            height: 100%;
-            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
-            background-size: 400% 400%;
-            animation: gradient 3s ease infinite, loading 4s ease-in-out infinite;
-            border-radius: 4px;
-        }
-
-        .status {
-            font-size: 1rem;
-            opacity: 0.8;
-            opacity: 0;
-            animation: fadeInUp 1s ease forwards 2.5s;
-        }
-
-        .floating-elements {
+        .logo::after {
+            content: '';
             position: absolute;
-            top: 0;
+            bottom: -2px;
             left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+
+        .logo:hover::after {
             width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
         }
 
-        .floating-element {
-            position: absolute;
-            font-size: 2rem;
-            opacity: 0.1;
-            animation: float 6s ease-in-out infinite;
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
         }
 
-        .floating-element:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
-        .floating-element:nth-child(2) { top: 20%; right: 10%; animation-delay: 1s; }
-        .floating-element:nth-child(3) { bottom: 30%; left: 15%; animation-delay: 2s; }
-        .floating-element:nth-child(4) { bottom: 10%; right: 20%; animation-delay: 3s; }
-        .floating-element:nth-child(5) { top: 50%; left: 5%; animation-delay: 4s; }
-        .floating-element:nth-child(6) { top: 70%; right: 5%; animation-delay: 5s; }
+        nav a {
+            padding: 0.5rem 0.75rem;
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-weight: 400;
+            transition: color 0.15s ease;
+            position: relative;
+            font-size: 0.875rem;
+        }
 
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-            40% { transform: translateY(-20px); }
-            60% { transform: translateY(-10px); }
+        nav a:hover,
+        nav a.active {
+            color: var(--primary-color);
+        }
+
+        /* Mobile menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+
+        /* Add transitions to elements that change with theme */
+        .card, .contact-item, .hero-visual, .code-snippet {
+            transition: all 0.3s ease;
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 0;
+            min-height: 100vh;
+            padding-top: 2rem;
+        }
+
+        .section {
+            display: none;
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeInUp 0.6s ease forwards;
         }
 
         @keyframes fadeInUp {
@@ -131,17 +138,265 @@
             }
         }
 
-        @keyframes gradient {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+        /* About Section (Landing Page) */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 200px;
+            gap: 3rem;
+            align-items: start;
+            margin-bottom: 4rem;
         }
 
-        @keyframes loading {
-            0% { width: 0%; }
-            50% { width: 70%; }
-            100% { width: 100%; }
+        .profile-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--border-color);
         }
+
+        .profile-placeholder {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 2px solid var(--border-color);
+            background: var(--bg-secondary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .placeholder-text {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .placeholder-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .keywords {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .keyword {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            background: var(--bg-secondary);
+            padding: 0.25rem 0.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .info-layout {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+            align-items: start;
+        }
+
+        .now-section {
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            min-width: 280px;
+        }
+
+        .now-section h3 {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--primary-color);
+            margin-bottom: 0.75rem;
+        }
+
+        .now-section p {
+            font-size: 0.85rem;
+            color: var(--secondary-color);
+            line-height: 1.5;
+        }
+
+        .keywords-section {
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+            letter-spacing: -0.025em;
+            line-height: 1.2;
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.125rem;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        .hero-content .description {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+            max-width: 600px;
+        }
+
+        .cta-section {
+            margin-top: 3rem;
+        }
+
+        .cta-section h3 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .cta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .cta-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.25rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            transition: border-color 0.15s ease;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+            position: relative;
+            z-index: 10;
+        }
+
+        .cta-card:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-tertiary);
+        }
+
+        .cta-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            margin-top: 0.25rem;
+        }
+
+        .cta-content h4 {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .cta-content p {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .btn {
+            padding: 0.625rem 1.25rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0;
+            font-weight: 400;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            position: relative;
+            font-size: 0.875rem;
+            display: inline-block;
+            background: transparent;
+        }
+
+        .btn-primary {
+            color: var(--primary-color);
+            border-color: var(--border-color);
+        }
+
+        .btn-primary:hover {
+            border-color: var(--primary-color);
+            background: var(--bg-secondary);
+        }
+
+        .btn-secondary {
+            color: var(--secondary-color);
+            border-color: var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            color: var(--primary-color);
+            border-color: var(--border-hover);
+        }
+
+        .hero-visual {
+            position: relative;
+            height: 280px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .code-snippet {
+            background: var(--bg-primary);
+            color: var(--secondary-color);
+            padding: 1.25rem;
+            font-family: 'SF Mono', 'Monaco', 'Menlo', monospace;
+            font-size: 0.8rem;
+            line-height: 1.6;
+            position: relative;
+            z-index: 2;
+            border: 1px solid var(--border-color);
+            font-weight: 400;
+        }
+
+        .code-snippet .keyword {
+            color: #60a5fa;
+        }
+
+        .code-snippet .function {
+            color: #34d399;
+        }
+
+        .code-snippet .comment {
+            color: var(--text-muted);
+        }
+
+        .floating-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .particle:nth-child(1) { top: 20%; left: 20%; animation-delay: 0s; }
+        .particle:nth-child(2) { top: 60%; left: 80%; animation-delay: 2s; }
+        .particle:nth-child(3) { top: 80%; left: 40%; animation-delay: 4s; }
 
         @keyframes float {
             0%, 100% { transform: translateY(0px) rotate(0deg); }
@@ -149,74 +404,496 @@
             66% { transform: translateY(10px) rotate(240deg); }
         }
 
-        @media (max-width: 600px) {
-            .robot { font-size: 6rem; }
-            .title { font-size: 2rem; }
-            .subtitle { font-size: 1.2rem; }
-            .joke { font-size: 1rem; padding: 1rem; }
-            .container { padding: 1rem; }
+        /* Content Cards */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .research-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .mentoring-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .mentoring-content p {
+            margin-bottom: 1rem;
+        }
+
+        .mentoring-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .card {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            transition: border-color 0.15s ease;
+            position: relative;
+        }
+
+        .card:hover {
+            border-color: var(--border-hover);
+        }
+
+        .card h3 {
+            font-size: 1.125rem;
+            margin-bottom: 0.75rem;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            font-size: 0.9rem;
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.875rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--primary-color);
+            letter-spacing: -0.025em;
+        }
+
+        .section-header p {
+            font-size: 1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            transition: border-color 0.15s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .contact-item:hover {
+            border-color: var(--border-hover);
+        }
+
+        .contact-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--bg-tertiary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary-color);
+            font-size: 0.875rem;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                padding: 1rem;
+            }
+
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: var(--shadow-lg);
+                border-top: 1px solid var(--border-color);
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .info-layout {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .now-section {
+                min-width: auto;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .section {
+                padding: 2rem 1rem;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="floating-elements">
-        <div class="floating-element">🤖</div>
-        <div class="floating-element">⚙️</div>
-        <div class="floating-element">🔧</div>
-        <div class="floating-element">💻</div>
-        <div class="floating-element">🧠</div>
-        <div class="floating-element">🔬</div>
-    </div>
 
-    <div class="container">
-        <div class="robot">🤖</div>
-        <h1 class="title">Under Maintenance</h1>
-        <p class="subtitle">Training my neural networks...</p>
-        
-        <div class="joke">
-            <p><strong>Why did the AI researcher's website go offline?</strong></p>
-            <p>It's busy teaching itself how to be a better website! 🧠✨</p>
-            <br>
-            <p><em>"Don't worry, I'm not achieving AGI... just trying to achieve a decent CSS layout."</em></p>
-        </div>
+    <main>
+        <!-- Main Landing Page -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Karolina Korgul</h1>
+                    <p class="subtitle">AI Safety & Alignment Researcher</p>
+                    <p class="description">
+                        PhD Student at the University of Oxford, dedicated to ensuring artificial intelligence systems 
+                        are developed safely and remain aligned with human values. Exploring the intersection of 
+                        machine learning, ethics, and existential risk mitigation.
+                    </p>
+                    
+                    <div class="info-layout">
+                        <div class="now-section">
+                            <h3>now</h3>
+                            <p>PhD Researcher @ University of Oxford<br>
+                            Tutor @ University of Stanford<br>
+                            Technical Account Manager @ Google<br>
+                            Mentor @ arcadia impact IRG</p>
+                        </div>
+                        
+                        <div class="keywords-section">
+                            <div class="keywords">
+                                <span class="keyword">#multi-agent-systems</span>
+                                <span class="keyword">#evals</span>
+                                <span class="keyword">#humanoids</span>
+                                <span class="keyword">#agi</span>
+                                <span class="keyword">#alignment</span>
+                                <span class="keyword">#human-AI-interaction</span>
+                                <span class="keyword">#human-AI-persuasion</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cta-section">
+                        <h3>What brings you here?</h3>
+                        <div class="cta-grid">
+                            <a href="#research" class="cta-card nav-link">
+                                <div class="cta-icon">🔬</div>
+                                <div class="cta-content">
+                                    <h4>Research & Motivations</h4>
+                                    <p>I want to learn more about your research and the motivations behind it.</p>
+                                </div>
+                            </a>
+                            
+                            <a href="#teaching" class="cta-card nav-link">
+                                <div class="cta-icon">🎓</div>
+                                <div class="cta-content">
+                                    <h4>Stanford Students</h4>
+                                    <p>I am interested in the class you teach and would like to find more information on the course and your approach to it.</p>
+                                </div>
+                            </a>
+                            
+                            <a href="#industry" class="cta-card nav-link">
+                                <div class="cta-icon">💼</div>
+                                <div class="cta-content">
+                                    <h4>Work & Collaboration</h4>
+                                    <p>I am interested in working with you or seeing your industry experience.</p>
+                                </div>
+                            </a>
+                            
+                            <a href="#mentoring" class="cta-card nav-link">
+                                <div class="cta-icon">☕</div>
+                                <div class="cta-content">
+                                    <h4>Coffee Chat & Mentoring</h4>
+                                    <p>I would like you to give me advice.</p>
+                                </div>
+                            </a>
+                            
+                            <a href="#thoughts" class="cta-card nav-link">
+                                <div class="cta-icon">💭</div>
+                                <div class="cta-content">
+                                    <h4>Thoughts & Reflections</h4>
+                                    <p>I am interested what are your thoughts and reflections or different topics, often not what you publish on arxiv.</p>
+                                </div>
+                            </a>
+                            
+                            <a href="#contact" class="cta-card nav-link">
+                                <div class="cta-icon">📧</div>
+                                <div class="cta-content">
+                                    <h4>Contact Me</h4>
+                                    <p>I would like to get in touch or give you some feedback.</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <img src="https://wellbeing.hmc.ox.ac.uk/wp-content/uploads/2023/08/Karolina-Korgul.png" alt="Karolina Korgul" class="profile-image">
+            </div>
 
-        <div class="progress-bar">
-            <div class="progress"></div>
-        </div>
-        
-        <p class="status">
-            Optimizing alignment between design and functionality...<br>
-            Expected completion: Soon™
-        </p>
-    </div>
+        </section>
+
+        <!-- Research Section -->
+        <section id="research" class="section">
+            <div class="section-header">
+                <h2>Research & Motivations</h2>
+                <p>What drives my work in AI Safety and Alignment</p>
+            </div>
+            
+            <div class="research-content">
+                <div class="card">
+                    <h3>🔬 Current Research Focus</h3>
+                    <p>Broadly speaking, I'm exploring alignment techniques and safety measures for AI systems. I am focusing on persuasion on human-AI line - as to how AI persuades its users to change their values and opinions as well as how malicious attackers can persuade and hijack AI Agents. In the long(er) run, I'd focus on safety of humanoids or other embodied AI systems, which I see as both most exciting and most scary thing to come.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>🎯 Why This Matters</h3>
+                    <p>As AI systems become more sophisticated, understanding the dynamics of persuasion becomes critical. We need to ensure that AI systems don't manipulate users while also protecting them from malicious actors who might try to exploit these systems.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>🚀 Future Directions</h3>
+                    <p>The transition to embodied AI systems (humanoids, robots) represents both the most exciting opportunity and the most significant safety challenge ahead. My work aims to lay the groundwork for safe deployment of these systems.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Teaching Section -->
+        <section id="teaching" class="section">
+            <div class="section-header">
+                <h2>Teaching</h2>
+                <p>Sharing knowledge and inspiring the next generation of AI researchers</p>
+            </div>
+            <div class="content-grid">
+                <div class="card">
+                    <h3>AI Safety Workshops</h3>
+                    <p>Conducting workshops on AI safety principles and alignment challenges for students and researchers.</p>
+                </div>
+                <div class="card">
+                    <h3>Guest Lectures</h3>
+                    <p>Speaking at universities and conferences about the importance of AI safety research.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Industry Work Section -->
+        <section id="industry" class="section">
+            <div class="section-header">
+                <h2>Industry Work</h2>
+                <p>Bridging academic research with real-world applications</p>
+            </div>
+            <div class="content-grid">
+                <div class="card">
+                    <h3>Consulting</h3>
+                    <p>Advising organizations on AI safety best practices and risk assessment.</p>
+                </div>
+                <div class="card">
+                    <h3>Collaborations</h3>
+                    <p>Working with industry partners to implement safety measures in production AI systems.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mentoring Section -->
+        <section id="mentoring" class="section">
+            <div class="section-header">
+                <h2>Mentoring</h2>
+                <p>Supporting emerging researchers in AI safety</p>
+            </div>
+            
+            <div class="mentoring-content">
+                <div class="card">
+                    <p><strong>Hi, welcome to my page :)</strong></p>
+                    
+                    <p>Thank you for getting in touch – I really appreciate you taking the time to reach out and go through the extra step of finding this tab. Apologies that it's not just an email address here, to which I would personally reply in all cases. If anybody invents an AI clone of me that solves this (and can generate factual responses reliably), let me know.</p>
+                    
+                    <p>Many great things I've experienced in life were thanks to connecting with kind people who supported me through mentoring and good advice in making the right decisions.</p>
+                    
+                    <p>I want to keep the cycle going and take half a day each week to support those who could use my advice now. However, it seems that timeframe is rarely enough for the demand I receive – I feel flattered and try to help as well as I can, but that means I have to prioritise among the requests.</p>
+                    
+                    <p><strong>I try to manage it in three ways:</strong></p>
+                </div>
+                
+                <div class="card">
+                    <h3>FAQ</h3>
+                    <p>If your request is covered by the information below, please do not expect a reply from me:</p>
+                    
+                    <p><strong>Applying for the MSc in Social Data Science?</strong> – Both the programme and the application process have changed significantly since I attended it, and I am not the best person to give an up-to-date overview. This website <a href="https://www.oii.ox.ac.uk/study/msc-in-social-data-science/" target="_blank">https://www.oii.ox.ac.uk/study/msc-in-social-data-science/</a> covers the most important information, and this page <a href="https://www.oii.ox.ac.uk/people/msc-students/" target="_blank">https://www.oii.ox.ac.uk/people/msc-students/</a> has the list and contact details of current students – I highly recommend looking into their backgrounds. I also recommend my good friend Jenny's account <a href="https://www.instagram.com/oxforddatagirl" target="_blank">https://www.instagram.com/oxforddatagirl</a>, which is an incredible source of useful information on the MSc at OII experience and application process.</p>
+                    
+                    <p><strong>Funding?</strong> – Unfortunately, I cannot help here, especially if you are a non-Polish applicant. I am more familiar with Polish funding schemes, and here I'm able to help more directly and share my experience if you are planning to apply for Bona Fide. I am, however, not a good source of information regarding Clarendon or Fulbright.</p>
+                    
+                    <p><strong>Being hired by me?</strong> – Please know that I no longer act as a hiring manager. If I take part in hiring processes, unfortunately, I cannot help you prepare for them. The best I can do is support you in preparing for processes I am not involved in or help with a referral.</p>
+                    
+                    <p><strong>Date?</strong> – I don't know if it's the power of my Google Scholar profile, but it turned out some of the responses were asking for a coffee date rather than a coffee chat. While I certainly found these ways of asking out quite unique, please note that I don't do coffee dates, nor am I really interested in any dates other than the date of my next arXiv release.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Posts</h3>
+                    <p>I noticed that there are some topics which mentees describe as a very lonely experience, but they are recurring themes we cover with different mentees. From November onwards, I will post more on them in the <a href="#thoughts" class="nav-link">Thoughts & Reflections section</a>, and hopefully you'll find it useful.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Contact Form</h3>
+                    <p>If you'd like to have a 25-minute virtual coffee chat or ask for recurring mentoring sessions, please fill out this form: <a href="https://forms.gle/CdZLwTTRAarg8Rqg8" target="_blank">Coffee Chat / Mentoring Form</a>. I will do my best to respond to you.</p>
+                    
+                    <p style="margin-top: 1.5rem; font-style: italic; color: var(--text-muted);">If some parts of this text above look oddly familiar, it may be because it was inspired by the incredible Professor Rosalind W. Picard from the MIT Media Lab's automatic email response :) I was very impressed by how she navigates getting over 1,000 emails a day and decided to apply some of her practices.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- My Thoughts Section -->
+        <section id="thoughts" class="section">
+            <div class="section-header">
+                <h2>My Thoughts</h2>
+                <p>Reflections on AI safety, research, and the future</p>
+            </div>
+            
+            <div class="card" style="text-align: center;">
+                <h3>🚧 Section In Progress</h3>
+                <p>This section is currently being developed and will be available <strong>mid-November</strong>.</p>
+                <p style="margin-top: 1rem; color: var(--text-muted); font-style: italic;">I'm working on curating thoughtful content about AI safety, research insights, and philosophical reflections that go beyond what you typically see in academic papers.</p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="section-header">
+                <h2>Contact</h2>
+                <p>Let's connect and collaborate</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <a href="mailto:karokorgul@gmail.com" class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div>
+                            <strong>Email</strong><br>
+                            karokorgul@gmail.com
+                        </div>
+                    </a>
+                    <a href="https://forms.gle/VKyUpVZ53tBFtkke7" target="_blank" class="contact-item">
+                        <div class="contact-icon">📝</div>
+                        <div>
+                            <strong>Feedback Form</strong><br>
+                            Share your thoughts and feedback
+                        </div>
+                    </a>
+                    <a href="https://www.linkedin.com/in/karolina-korgul/" target="_blank" class="contact-item">
+                        <div class="contact-icon">🔗</div>
+                        <div>
+                            <strong>LinkedIn</strong><br>
+                            Connect with me professionally
+                        </div>
+                    </a>
+                    <a href="https://scholar.google.com/citations?user=utwvtyEAAAAJ" target="_blank" class="contact-item">
+                        <div class="contact-icon">📚</div>
+                        <div>
+                            <strong>Google Scholar</strong><br>
+                            View my publications
+                        </div>
+                    </a>
+                </div>
+                <div class="card">
+                    <h3>Collaboration Opportunities</h3>
+                    <p>I'm always interested in collaborating on AI safety research, speaking at events, or discussing the future of artificial intelligence. Feel free to reach out if you'd like to connect!</p>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <script>
-        // Add some interactive fun
-        document.addEventListener('click', function(e) {
-            const robot = document.querySelector('.robot');
-            const jokes = [
-                '🤖', '🤓', '😎', '🧠', '⚡', '🚀', '🎯', '💡'
-            ];
-            robot.textContent = jokes[Math.floor(Math.random() * jokes.length)];
-            setTimeout(() => robot.textContent = '🤖', 1000);
+        // Wait for DOM to be fully loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navigation functionality - target only CTA cards
+            const ctaCards = document.querySelectorAll('.cta-card');
+            const sections = document.querySelectorAll('.section');
+
+            // Handle CTA card navigation
+            ctaCards.forEach((card, index) => {
+                
+                card.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    // Remove active class from all sections
+                    sections.forEach(s => s.classList.remove('active'));
+                    
+                    // Show corresponding section
+                    const targetId = card.getAttribute('href').substring(1);
+                    const targetSection = document.getElementById(targetId);
+                    if (targetSection) {
+                        targetSection.classList.add('active');
+                        // Scroll to top when switching sections
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                });
+            });
         });
 
-        // Update status text periodically
-        const statuses = [
-            "Optimizing alignment between design and functionality...",
-            "Teaching CSS to behave like a well-aligned AI...",
-            "Debugging the human-computer interface...",
-            "Applying gradient descent to my color palette...",
-            "Running safety checks on my HTML...",
-            "Ensuring my website won't take over the world..."
-        ];
-        
-        let statusIndex = 0;
-        setInterval(() => {
-            statusIndex = (statusIndex + 1) % statuses.length;
-            document.querySelector('.status').innerHTML = 
-                statuses[statusIndex] + '<br>Expected completion: Soon™';
-        }, 3000);
+
+        // Add some interactive particles to the hero visual
+        function createParticle() {
+            const heroVisual = document.querySelector('.hero-visual .floating-particles');
+            if (!heroVisual) return;
+            
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 6 + 's';
+            
+            heroVisual.appendChild(particle);
+            
+            // Remove particle after animation
+            setTimeout(() => {
+                if (particle.parentNode) {
+                    particle.parentNode.removeChild(particle);
+                }
+            }, 6000);
+        }
+
+        // Create particles periodically
+        setInterval(createParticle, 2000);
     </script>
 </body>
 </html>
